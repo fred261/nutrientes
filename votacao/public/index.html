@@ -10,6 +10,34 @@
 </head>
 <body>
 <canvas aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b8892b"/><stop offset=".45" stop-color="#f6e3a1"/><stop offset="1" stop-color="#c99d32"/>
+    </linearGradient></defs>
+  <symbol id="frascos" viewBox="0 0 220 160">
+    <g fill="url(#ouro)">
+      <!-- frasco redondo, inclinado para a direita -->
+      <g transform="rotate(20 70 105)">
+        <circle cx="70" cy="110" r="36"/>
+        <rect x="62" y="64" width="16" height="14" rx="2"/>
+        <rect x="56" y="44" width="28" height="22" rx="7"/>
+      </g>
+      <!-- frasco reto, inclinado para a esquerda -->
+      <g transform="rotate(-20 150 105)">
+        <path d="M128 90q0-12 12-12h20q12 0 12 12v50q0 8-8 8h-28q-8 0-8-8z"/>
+        <rect x="143" y="66" width="14" height="14" rx="2"/>
+        <path d="M137 48h26l-4 20h-18z"/>
+      </g>
+      <!-- brilho do brinde -->
+      <path class="faisca" d="M110 8l4 17 15 5-15 5-4 17-4-17-15-5 15-5z"/>
+      <circle cx="84" cy="22" r="3"/><circle cx="137" cy="20" r="2.5"/><circle cx="111" cy="68" r="2"/>
+    </g>
+    <g fill="none" stroke="#07132e" stroke-width="2.5" opacity=".45">
+      <circle cx="70" cy="110" r="24" transform="rotate(20 70 105)"/>
+      <rect x="137" y="98" width="26" height="30" rx="3" transform="rotate(-20 150 105)"/>
+    </g>
+  </symbol>
+</svg>
 <main>
 <header>
   <p class="selo" id="selo">✦ Votação de fim de ano ✦</p>
@@ -19,7 +47,9 @@
 </header>
 
 <div id="entrada">
-  <p class="brinde" aria-hidden="true">🥂</p>
+  <svg class="brinde" viewBox="0 0 220 160" aria-hidden="true">
+    <use href="#frascos"/>
+  </svg>
   <p class="sub">Vote nos perfumes que marcaram o ano e a década.</p>
   <button class="botao" id="iniciar" disabled>INICIAR</button>
 </div>
@@ -36,7 +66,8 @@
 </form>
 
 <div class="cartao fim" id="fim" hidden>
-  <strong>🥂 Voto registrado!</strong>
+  <svg class="brinde pequena" viewBox="0 0 220 160" aria-hidden="true"><use href="#frascos"/></svg>
+  <strong>Voto registrado!</strong>
   <p>Obrigado por participar. Feliz Ano Novo!</p>
   <button class="pequeno" id="mudar" style="margin-top:20px">Alterar meus votos</button>
 </div>
