@@ -18,7 +18,13 @@
   <p class="promotor">Uma promoção <strong>Perfumeiros do Ceará</strong></p>
 </header>
 
-<form id="form" autocomplete="off" novalidate>
+<div id="entrada">
+  <p class="brinde" aria-hidden="true">🥂</p>
+  <p class="sub">Vote nos perfumes que marcaram o ano e a década.</p>
+  <button class="botao" id="iniciar" disabled>INICIAR</button>
+</div>
+
+<form id="form" autocomplete="off" novalidate hidden>
   <div class="cartao">
     <label for="nome">Seu nome</label>
     <input type="text" id="nome" maxlength="60" placeholder="Nome e sobrenome">

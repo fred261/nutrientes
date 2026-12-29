@@ -96,9 +96,15 @@ function campo(c) {
   return div;
 }
 
-const mostrar = (qual) => ["form", "fim", "encerrada"].forEach((i) => ($(i).hidden = i !== qual));
+const mostrar = (qual) => ["entrada", "form", "fim", "encerrada"].forEach((i) => ($(i).hidden = i !== qual));
 
 if (status.aberta === false) mostrar("encerrada");
+$("iniciar").addEventListener("click", () => {
+  mostrar("form");
+  scrollTo(0, 0);
+  estourar(innerWidth / 2, innerHeight * 0.3);
+});
+$("iniciar").disabled = false;
 
 $("mudar").addEventListener("click", () => mostrar("form"));
 
