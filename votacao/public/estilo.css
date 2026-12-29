@@ -34,3 +34,8 @@ input::placeholder{color:#6f7aa3}
 .fim{text-align:center;padding:40px 20px}
 .fim strong{display:block;font-family:'Cinzel',Georgia,serif;font-size:1.5rem;color:var(--ouro-claro);margin-bottom:12px}
 [hidden]{display:none!important}
+.promotor{display:inline-block;margin-top:18px;padding:8px 20px;border:1px solid rgba(212,175,55,.55);border-radius:40px;
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#cfd6ee}
+.promotor strong{display:block;margin-top:3px;font-family:'Cinzel',Georgia,serif;font-size:1.05rem;letter-spacing:.08em;color:var(--ouro-claro)}
+footer{text-align:center;margin-top:34px;font-size:.8rem;color:#cfd6ee}
+footer strong{color:var(--ouro)}
