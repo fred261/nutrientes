@@ -8,19 +8,46 @@ const ler = (k) => { try { return localStorage.getItem(k); } catch { return null
 
 let id = ler("swb-id");
 if (!id) guardar("swb-id", (id = crypto.randomUUID()));
-const salvo = JSON.parse(ler("swb-cedula") || "{}");
+const status = await fetch("/api/status").then((r) => r.json()).catch(() => ({}));
+const final = status.fase === 2;
+const chaveCedula = final ? "swb-final" : "swb-cedula";
+const salvo = JSON.parse(ler(chaveCedula) || "{}");
+const categorias = final ? CATEGORIAS.filter((c) => status.finalistas[c.id]?.length) : CATEGORIAS;
 
 let grupo;
-for (const c of CATEGORIAS) {
+for (const c of categorias) {
   if (c.grupo !== grupo) {
     grupo = c.grupo;
     const h = document.createElement("h2");
     h.textContent = grupo === "2026" ? "Destaques 2026" : "Melhores da Década";
     $("categorias").append(h);
   }
-  $("categorias").append(campo(c));
+  $("categorias").append(final ? opcoes(c) : campo(c));
 }
-$("nome").value = salvo.nome || "";
+$("nome").value = salvo.nome || JSON.parse(ler("swb-cedula") || "{}").nome || "";
+if (final) {
+  $("selo").textContent = "✦ Grande Final ✦";
+  $("instrucao").textContent = "Escolha um dos finalistas em cada categoria. Se não quiser votar em alguma, deixe sem marcar.";
+}
+
+function opcoes(c) {
+  const div = document.createElement("fieldset");
+  div.className = "cartao";
+  const titulo = document.createElement("legend");
+  titulo.textContent = c.titulo;
+  div.append(titulo, ...status.finalistas[c.id].map((nome) => {
+    const rotulo = document.createElement("label");
+    rotulo.className = "opcao";
+    const r = document.createElement("input");
+    r.type = "radio";
+    r.name = c.id;
+    r.value = nome;
+    r.checked = salvo.votos?.[c.id] === nome;
+    rotulo.append(r, nome);
+    return rotulo;
+  }));
+  return div;
+}
 
 function campo(c) {
   const div = document.createElement("div");
@@ -71,14 +98,17 @@ function campo(c) {
 
 const mostrar = (qual) => ["form", "fim", "encerrada"].forEach((i) => ($(i).hidden = i !== qual));
 
-fetch("/api/status").then((r) => r.json()).then((s) => { if (s.aberta === false) mostrar("encerrada"); }).catch(() => {});
+if (status.aberta === false) mostrar("encerrada");
 
 $("mudar").addEventListener("click", () => mostrar("form"));
 
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const cedula = { id, nome: $("nome").value.trim(), votos: {} };
-  for (const c of CATEGORIAS) if ($(c.id).value.trim()) cedula.votos[c.id] = $(c.id).value.trim();
+  const cedula = { id, fase: final ? 2 : 1, nome: $("nome").value.trim(), votos: {} };
+  for (const c of categorias) {
+    const v = (final ? $("form").querySelector(`input[name="${c.id}"]:checked`)?.value : $(c.id).value.trim()) || "";
+    if (v) cedula.votos[c.id] = v;
+  }
   const erro = !cedula.nome ? "Escreva seu nome." : !Object.keys(cedula.votos).length ? "Preencha ao menos uma categoria." : "";
   $("aviso").textContent = erro;
   if (erro) return;
@@ -87,7 +117,7 @@ $("form").addEventListener("submit", async (e) => {
     const r = await fetch("/api/votar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(cedula) });
     const d = await r.json();
     if (!r.ok) throw new Error(d.erro);
-    guardar("swb-cedula", JSON.stringify(cedula));
+    guardar(chaveCedula, JSON.stringify(cedula));
     mostrar("fim");
     scrollTo(0, 0);
     [0.25, 0.5, 0.75].forEach((p, i) => setTimeout(() => estourar(innerWidth * p, innerHeight * 0.25), i * 250));
