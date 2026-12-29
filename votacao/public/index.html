@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siará Parfum's World's Best</title>
+<meta name="theme-color" content="#07132e">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital@1&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main>
+<header>
+  <p class="selo">✦ Votação de fim de ano ✦</p>
+  <h1>Siará Parfum's<br>World's Best</h1>
+  <p class="sub">Os melhores perfumes de 2026 e da década</p>
+</header>
+
+<form id="form" autocomplete="off" novalidate>
+  <div class="cartao">
+    <label for="nome">Seu nome</label>
+    <input type="text" id="nome" maxlength="60" placeholder="Nome e sobrenome">
+  </div>
+  <p class="dica">Escreva do seu jeito, não precisa acertar a grafia. Se não quiser votar em alguma categoria, deixe em branco.</p>
+  <div id="categorias"></div>
+  <button class="botao" id="enviar">ENVIAR MEUS VOTOS</button>
+  <p class="aviso" id="aviso" role="alert"></p>
+</form>
+
+<div class="cartao fim" id="fim" hidden>
+  <strong>🥂 Voto registrado!</strong>
+  <p>Obrigado por participar. Feliz Ano Novo!</p>
+  <button class="pequeno" id="mudar" style="margin-top:20px">Alterar meus votos</button>
+</div>
+
+<div class="cartao fim" id="encerrada" hidden>
+  <strong>Votação encerrada</strong>
+  <p>Aguarde o anúncio dos vencedores. Feliz Ano Novo!</p>
+</div>
+</main>
+<script type="module" src="votar.js"></script>
+</body>
+</html>

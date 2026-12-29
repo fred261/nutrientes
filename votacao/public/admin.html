@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apuração · Siará Parfum's World's Best</title>
+<meta name="theme-color" content="#07132e">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital@1&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main>
+<header>
+  <p class="selo">✦ Área do organizador ✦</p>
+  <h1>Apuração</h1>
+</header>
+<form id="login" class="cartao">
+  <label for="senha">Senha</label>
+  <input type="password" id="senha">
+  <button class="botao">ENTRAR</button>
+  <p class="aviso" id="aviso" role="alert"></p>
+</form>
+<section id="painel" hidden>
+  <div class="cartao">
+    <p id="resumo"></p>
+    <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="pequeno" id="atualizar">Atualizar</button>
+      <button class="pequeno" id="abrir"></button>
+      <button class="pequeno" id="csv">Baixar planilha (CSV)</button>
+    </p>
+    <p class="dica">Se dois nomes forem o mesmo perfume, use “Juntar com”. Se algo foi agrupado errado, use “Separar”.</p>
+  </div>
+  <div id="resultados"></div>
+  <h2>Cédulas</h2>
+  <div id="cedulas"></div>
+</section>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
